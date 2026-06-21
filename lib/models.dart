@@ -202,3 +202,16 @@ class UserProfile {
     );
   }
 }
+
+extension RequestItemJson on RequestItem {
+  Map<String,dynamic> toJson()=>{'id':id,'itemId':itemId,'itemName':itemName,'itemCategory':itemCategory.name,'donorId':donorId,'donorName':donorName,'receiverId':receiverId,'receiverName':receiverName,'receiverContact':receiverContact,'message':message,'status':status,'dateRequested':dateRequested,'pickupInstructions':pickupInstructions};
+  static RequestItem fromJson(Map<String,dynamic> j)=>RequestItem(id:j['id'],itemId:j['itemId'],itemName:j['itemName'],itemCategory:ItemCategory.values.firstWhere((e)=>e.name==j['itemCategory']),donorId:j['donorId'],donorName:j['donorName'],receiverId:j['receiverId'],receiverName:j['receiverName'],receiverContact:j['receiverContact'],message:j['message'],status:j['status'],dateRequested:j['dateRequested'],pickupInstructions:j['pickupInstructions']);
+}
+extension MessageJson on Message {
+  Map<String,dynamic> toJson()=>{'id':id,'requestId':requestId,'senderId':senderId,'text':text,'timestamp':timestamp};
+  static Message fromJson(Map<String,dynamic> j)=>Message(id:j['id'],requestId:j['requestId'],senderId:j['senderId'],text:j['text'],timestamp:j['timestamp']);
+}
+extension UserProfileJson on UserProfile {
+  Map<String,dynamic> toJson()=>{'id':id,'name':name,'contact':contact,'role':role,'points':points,'location':location};
+  static UserProfile fromJson(Map<String,dynamic> j)=>UserProfile(id:j['id'],name:j['name'],contact:j['contact'],role:j['role'],points:j['points'],location:j['location']);
+}
